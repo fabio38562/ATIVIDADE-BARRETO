@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema UBS - Escolher Plano</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    header {
+      width: 100%;
+      background-color: #007bff;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .container {
+      margin-top: 60px;
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+
+    .nome-paciente {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: #fff;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🏥 Sistema UBS
+  </header>
+
+  <div class="container">
+    <div class="nome-paciente" id="bemvindo"></div>
+
+    <form action="agendamento.html" method="GET">
+      <label for="plano"><strong>Selecione seu Plano de Saúde:</strong></label><br><br>
+      <select name="plano" id="plano" required>
+        <option value="">-- Escolha o plano --</option>
+        <option>Unimed</option>
+        <option>Amil</option>
+        <option>SulAmérica</option>
+      </select>
+
+      <input type="hidden" id="id" name="id">
+      <button type="submit">Movimentação</button>
+    </form>
+  </div>
+
+  <script>
+   
+    const params = new URLSearchParams(window.location.search);
+    const nome = params.get("nome");
+    const id = params.get("id");
+
+    document.getElementById("bemvindo").innerText = `Paciente: ${nome}`;
+    document.getElementById("id").value = id;
+  </script>
+</body>
+</html>

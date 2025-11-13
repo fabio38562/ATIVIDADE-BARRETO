@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Agendamento</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form action="/agendar" method="POST">
+    <h2>Agendar Procedimento</h2>
+    <input type="text" name="nome" placeholder="Nome completo" required>
+
+    <label>Procedimento:</label>
+    <select name="procedimento_id" required>
+      <option value="1">Consulta Clínica</option>
+      <option value="2">Exame de Sangue</option>
+      <option value="3">Raio-X</option>
+    </select>
+
+    <label>Médico:</label>
+    <select name="medico_id" required>
+      <option value="1">Dr. João Silva</option>
+      <option value="2">Dra. Maria Souza</option>
+      <option value="3">Dr. Pedro Oliveira</option>
+    </select>
+
+    <input type="hidden" name="usuario_id" id="usuario_id">
+    <button type="submit">Confirmar</button>
+  </form>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("usuario_id").value = params.get("id");
+  </script>
+</body>
+</html>
